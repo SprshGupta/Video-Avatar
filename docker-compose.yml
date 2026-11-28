@@ -1,0 +1,27 @@
+# SnapKYC local data stores — MongoDB (sessions + audit) and Redis (rate limit).
+# Start:  docker compose up -d
+# Stop:   docker compose down     (add -v to also wipe the Mongo volume)
+#
+# The backend degrades gracefully if these aren't running (in-memory fallback),
+# so this is optional for a quick demo but required for durable sessions/audit.
+# If you already run Mongo/Redis on these ports, you don't need this file.
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: snapkyc-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - snapkyc_mongo:/data/db
+    restart: unless-stopped
+
+  redis:
+    image: redis:7
+    container_name: snapkyc-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+volumes:
+  snapkyc_mongo:

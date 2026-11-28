@@ -1,0 +1,24 @@
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+openai==1.74.0
+pydantic==2.10.6
+pydantic-settings==2.6.1
+httpx==0.28.0
+python-dotenv==1.0.1
+pillow==11.1.0
+motor==3.6.0
+redis==5.2.1
+PyJWT==2.10.1
+bcrypt==4.2.1
+email-validator==2.2.0
+cryptography==44.0.0
+pypdf==5.1.0
+python-multipart==0.0.19
+
+# --- Pipecat voice pipeline (replaces the hand-rolled voice_live.py relay) ---
+# Same versions as agent-indigo so the Azure Voice Live plugin lifts cleanly.
+pipecat-ai[silero,websocket,azure,openai]==0.0.105
+azure-ai-voicelive[aiohttp]==1.1.0
+azure-identity==1.25.2
+azure-core==1.38.2
+loguru==0.7.3

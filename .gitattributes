@@ -1,0 +1,16 @@
+# Keep binary assets byte-exact.
+#
+# core.autocrlf=true is common on Windows checkouts, and git only skips line
+# ending conversion for files it detects as binary (by finding NUL bytes in the
+# first block). Uncompressed PDFs - like the generated sample policies in
+# backend/app/docs - contain no NUL bytes, so git classifies them as TEXT and
+# would rewrite LF to CRLF on checkout. For a PDF that shifts every byte offset
+# in the xref table and the file no longer opens.
+*.pdf   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.webp  binary
+*.ico   binary
+*.webm  binary
+*.mp4   binary
